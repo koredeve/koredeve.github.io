@@ -399,18 +399,71 @@
     }
     .project.feature .label {
       background: var(--lime);
-      color: var(--ink);
+      color: #19201d;
+    }
+    .project.feature .rank-badge,
+    .project.feature .muted-tag {
+      color: rgba(255, 255, 255, 0.85);
     }
     .project.feature a {
       color: #fff;
     }
-    .project.feature a:hover {
+    .project.feature a:hover,
+    .project.feature .card-links a:hover {
       color: var(--lime);
+    }
+    .card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .rank-badge {
+      font: 500 10px var(--mono);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .work-filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 22px;
+    }
+    .filter-btn {
+      appearance: none;
+      border: 1px solid var(--line);
+      background: transparent;
+      color: var(--ink);
+      font: 11px var(--mono);
+      padding: 6px 12px;
+      cursor: pointer;
+      transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+    .filter-btn:hover {
+      border-color: var(--ink);
+    }
+    .filter-btn.active {
+      background: var(--ink);
+      color: var(--paper);
+      border-color: var(--ink);
+    }
+    [data-theme="dark"] .filter-btn.active {
+      background: var(--lime);
+      color: #0c0f0d;
+      border-color: var(--lime);
+    }
+    .work.is-filtered .project {
+      grid-column: span 6;
+    }
+    .project.is-hidden {
+      display: none;
     }
     .project h3 {
       font: 600 clamp(24px, 2.5vw, 36px)/1.05 var(--display);
       letter-spacing: -0.04em;
-      margin: 10px 0 8px;
+      margin: 12px 0 8px;
     }
     .project p {
       font-size: 14px;
@@ -422,6 +475,7 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
+      flex-wrap: wrap;
       gap: 10px;
       font: 10px var(--mono);
       text-transform: uppercase;
@@ -436,6 +490,7 @@
       display: flex;
       gap: 12px;
       align-items: center;
+      flex-wrap: wrap;
     }
     .card-links a {
       font: 11px var(--mono);
@@ -457,7 +512,7 @@
       letter-spacing: 0.04em;
       text-transform: uppercase;
       background: var(--lime);
-      color: var(--ink);
+      color: #19201d;
       padding: 4px 7px;
     }
     .label.experimental {
@@ -808,7 +863,7 @@
       .section-top h2 {
         font-size: clamp(32px, 8.5vw, 48px);
       }
-      .project, .project.col-8, .project.col-6, .project.col-4 {
+      .project, .project.col-8, .project.col-6, .project.col-4, .work.is-filtered .project {
         grid-column: span 12;
         min-height: auto;
       }
@@ -888,79 +943,109 @@
         <div class="kicker">Selected work</div>
         <div>
           <h2>Useful, not just impressive-looking.</h2>
-          <p>Projects are described by what they do and where their edges are. Links point directly to verified live deployments and source repositories.</p>
+          <p>Curated to what is worth showing and ranked #01 to #12 by engineering complexity — from multi-chain distributed backends and 3D security-audited apps down to focused AI verification tools.</p>
         </div>
       </div>
+
+      <div class="work-filters" role="group" aria-label="Filter projects">
+        <button type="button" class="filter-btn active" data-filter="all" aria-pressed="true">All (12)</button>
+        <button type="button" class="filter-btn" data-filter="live" aria-pressed="false">Live Apps (7)</button>
+        <button type="button" class="filter-btn" data-filter="public" aria-pressed="false">Public Code (4)</button>
+        <button type="button" class="filter-btn" data-filter="private" aria-pressed="false">Private Systems (5)</button>
+      </div>
       
-      <div class="work">
-        <!-- Row 1: DeltaPerp (Feature 8-col) + SignalAI (4-col) = 12 -->
-        <article class="project feature col-8">
+      <div class="work" id="workGrid">
+        <!-- Row 1: #01 (col-6 feature) + #02 (col-6) = 12 -->
+        <article class="project feature col-6" data-tags="private">
           <div>
-            <span class="label">Calculation tool</span>
-            <h3>DeltaPerp</h3>
-            <p>A cash-and-carry yield calculator for comparing perpetual-futures funding rates with spot positions. The math is deterministic; market inputs and any trading decision still need independent verification.</p>
+            <div class="card-head">
+              <span class="label">Systems &amp; On-Chain Data</span>
+              <span class="rank-badge">#01 · Highest Complexity</span>
+            </div>
+            <h3>Multi-Chain Smart Money Engine</h3>
+            <p>Autonomous on-chain wallet discovery and consensus intelligence engine spanning Base, Solana, Ethereum, BSC, and Arbitrum. Combines RPC/WebSocket ingestion, wallet-graph cabal clustering, anti-trap safety scoring, CLI, local web dashboard, Telegram controller, and background daemon across 60+ Python modules and 14 unit test suites.</p>
           </div>
           <div class="meta">
-            <span>Browser tool · Google AI Studio</span>
+            <span>Python · Web3/Solana · Docker</span>
+            <span class="muted-tag">Private system · CLI &amp; UI</span>
+          </div>
+        </article>
+
+        <article class="project col-6" data-tags="live">
+          <div>
+            <div class="card-head">
+              <span class="label">Full-Stack 3D &amp; Security</span>
+              <span class="rank-badge">#02</span>
+            </div>
+            <h3>House of Ashyah</h3>
+            <p>Luxury couture platform and backstage editorial video studio (~20k LOC TypeScript/React 19). Pairs a Three.js 3D viewer, Canvas video grading and captioning workspace, and server-side Gemini AI Director with an Express backend, Firebase Auth, and Firestore Security Rules audited against a 12-vector adversarial red-team spec.</p>
+          </div>
+          <div class="meta">
+            <span>TypeScript · Three.js · Firebase</span>
             <div class="card-links">
-              <a href="https://deltaperp.ai.studio" target="_blank" rel="noopener noreferrer">Open tool ↗</a>
+              <a href="https://houseofashyah.vercel.app" target="_blank" rel="noopener noreferrer">Live App ↗</a>
             </div>
           </div>
         </article>
 
-        <article class="project col-4">
+        <!-- Row 2: #03 (col-4) + #04 (col-4) + #05 (col-4) = 12 -->
+        <article class="project col-4" data-tags="private">
           <div>
-            <span class="label">Multi-model vision</span>
-            <h3>SignalAI</h3>
-            <p>A comparative financial chart-analysis interface contrasting vision model responses across Claude 3.5 Sonnet, GPT-4o, and DeepSeek via OpenRouter. Exploratory output, not financial advice.</p>
+            <div class="card-head">
+              <span class="label">Quant Infra</span>
+              <span class="rank-badge">#03</span>
+            </div>
+            <h3>Kestrel &amp; Trading Fleet</h3>
+            <p>Deterministic 5-gate Bybit linear-perp sweep-reclaim scanner and multi-bot VM monitoring fleet (~23k LOC Python, 28 test suites). Implements live 4H forming-bar volume pro-rating, funding/OI/L:S vetoes, a 1m-wick state-machine paper tracker, shadow-band counterfactual logging, and a fleet edge watchdog in Docker. Signal-only; never places orders.</p>
           </div>
           <div class="meta">
-            <span>Next.js 14 · OpenRouter</span>
-            <div class="card-links">
-              <a href="https://signalai-kappa.vercel.app" target="_blank" rel="noopener noreferrer">Live Demo ↗</a>
-            </div>
+            <span>Python · Docker · Pytest</span>
+            <span class="muted-tag">Private VM fleet</span>
           </div>
         </article>
 
-        <!-- Row 2: WorkProof (4-col) + ImpactVault (4-col) + FORGE Suite (4-col) = 12 -->
-        <article class="project col-4">
+        <article class="project col-4" data-tags="private">
           <div>
-            <span class="label experimental">Experimental prototype</span>
-            <h3>WorkProof</h3>
-            <p>A freelance-escrow prototype exploring milestone releases and deliverable evaluation on GenLayer testnet with Python GenVM logic and a React interface.</p>
+            <div class="card-head">
+              <span class="label">Charting Engine</span>
+              <span class="rank-badge">#04</span>
+            </div>
+            <h3>Pulse-Chart Terminal</h3>
+            <p>Multi-asset real-time charting terminal in TypeScript, React 19, Express, and Lightweight Charts. Features a custom Pine Script indicator and strategy backtesting engine, chart pattern detection, interactive drawing tools, paper trading, live price alerts, and Phone-to-PC Firestore cloud sync with hardened security rules.</p>
           </div>
           <div class="meta">
-            <span>GenVM + React</span>
-            <div class="card-links">
-              <a href="https://workproof-gamma.vercel.app" target="_blank" rel="noopener noreferrer">Live App ↗</a>
-              <a href="https://github.com/koredeve/workproof" target="_blank" rel="noopener noreferrer">Code ↗</a>
-            </div>
+            <span>TypeScript · React 19 · Firebase</span>
+            <span class="muted-tag">Private system</span>
           </div>
         </article>
 
-        <article class="project col-4">
+        <article class="project col-4" data-tags="private">
           <div>
-            <span class="label experimental">Prototype</span>
-            <h3>ImpactVault</h3>
-            <p>A milestone-gated grant and crowdfunding vault prototype exploring tranche releases and contributor refunds on GenLayer testnet; not presented as a production financial service.</p>
+            <div class="card-head">
+              <span class="label">Dual-Runtime</span>
+              <span class="rank-badge">#05</span>
+            </div>
+            <h3>CRTology Desk &amp; 24/7 Bot</h3>
+            <p>Dual-runtime TypeScript workbench (~13k LOC, 9 unit test suites): an Express + React 19/Lightweight Charts web desk paired with an esbuild-bundled Dockerized Telegram bot running deterministic 4H CRT, Market Profile Structure, and Turtle Soup analysis, empirical backtesting, equity curves, and an atomic trade journal.</p>
           </div>
           <div class="meta">
-            <span>GenVM + React</span>
-            <div class="card-links">
-              <a href="https://impact-vault-tau.vercel.app" target="_blank" rel="noopener noreferrer">Live DApp ↗</a>
-              <a href="https://github.com/koredeve/impact-vault" target="_blank" rel="noopener noreferrer">Code ↗</a>
-            </div>
+            <span>TypeScript · Express · Docker</span>
+            <span class="muted-tag">Private VM bot &amp; desk</span>
           </div>
         </article>
 
-        <article class="project col-4">
+        <!-- Row 3: #06 (col-4) + #07 (col-4) + #08 (col-4) = 12 -->
+        <article class="project col-4" data-tags="live public">
           <div>
-            <span class="label">Biomechanics &amp; Training</span>
-            <h3>FORGE Suite</h3>
-            <p>Progressive calisthenics and targeted biomechanics platforms (FORGE Him &amp; Her) featuring interactive exercise skill trees, leverage-based progression pathways, and routine tracking.</p>
+            <div class="card-head">
+              <span class="label">Full-Stack SaaS</span>
+              <span class="rank-badge">#06</span>
+            </div>
+            <h3>FORGE Suite (Him &amp; Her)</h3>
+            <p>Dual progressive-calisthenics and targeted biomechanics web platforms (~19k LOC across Next.js 16 &amp; React 19) featuring interactive leverage-based exercise skill trees, guided workout players, custom routine builders, Firebase persistence, and Stripe checkout wiring.</p>
           </div>
           <div class="meta">
-            <span>Next.js · React</span>
+            <span>Next.js 16 · Firebase · Stripe</span>
             <div class="card-links">
               <a href="https://forgehim.vercel.app" target="_blank" rel="noopener noreferrer">Him ↗</a>
               <a href="https://forgeher.vercel.app" target="_blank" rel="noopener noreferrer">Her ↗</a>
@@ -969,15 +1054,54 @@
           </div>
         </article>
 
-        <!-- Row 3: MathSolverBot (6-col) + YouTube Automation Engine (6-col) = 12 -->
-        <article class="project col-6">
+        <article class="project col-4" data-tags="live public">
           <div>
-            <span class="label">AI-assisted app</span>
-            <h3>MathSolverBot</h3>
-            <p>A conversational mathematics interface that formats step-by-step reasoning explanations using OpenRouter edge streaming, Marked.js, and MathJax. Responses depend on external model availability.</p>
+            <div class="card-head">
+              <span class="label experimental">Intelligent Contract</span>
+              <span class="rank-badge">#07</span>
+            </div>
+            <h3>WorkProof Protocol</h3>
+            <p>Freelance-escrow prototype (~5.6k LOC) on GenLayer testnet exploring milestone deliverable evaluation and dispute lifecycles, built with Python GenVM contract logic, a React 18/Vite DApp, custom wallet connector, Vitest suites, and E2E lifecycle scripts.</p>
           </div>
           <div class="meta">
-            <span>Next.js · MathJax</span>
+            <span>Python GenVM · React 18 · Vitest</span>
+            <div class="card-links">
+              <a href="https://workproof-gamma.vercel.app" target="_blank" rel="noopener noreferrer">Live App ↗</a>
+              <a href="https://github.com/koredeve/workproof" target="_blank" rel="noopener noreferrer">Code ↗</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="project col-4" data-tags="live public">
+          <div>
+            <div class="card-head">
+              <span class="label experimental">Intelligent Contract</span>
+              <span class="rank-badge">#08</span>
+            </div>
+            <h3>ImpactVault Protocol</h3>
+            <p>Milestone-gated DAO grant and crowdfunding vault prototype (~5.9k LOC) on GenLayer testnet exploring tranche releases and pro-rata contributor refunds, paired with a multi-view React/Vite DApp (Explore, Launch Vault, Portfolio, Protocol Explorer). Not a production financial service.</p>
+          </div>
+          <div class="meta">
+            <span>Python GenVM · React 18 · Vite</span>
+            <div class="card-links">
+              <a href="https://impact-vault-tau.vercel.app" target="_blank" rel="noopener noreferrer">Live DApp ↗</a>
+              <a href="https://github.com/koredeve/impact-vault" target="_blank" rel="noopener noreferrer">Code ↗</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Row 4: #09 (col-6) + #10 (col-6) = 12 -->
+        <article class="project col-6" data-tags="live public">
+          <div>
+            <div class="card-head">
+              <span class="label">AI Verification</span>
+              <span class="rank-badge">#09</span>
+            </div>
+            <h3>MathSolverBot — ALVE Engine</h3>
+            <p>Deterministic 4-phase mathematical verification interface (Formalization → Derivation → Verification → Conclusion) backed by a Vercel Edge SSE function with multi-model OpenRouter failover, KaTeX/MathJax rendering, GitHub Actions CI (node:test), and a 15-item live math/logic rubric benchmark.</p>
+          </div>
+          <div class="meta">
+            <span>Vercel Edge · KaTeX · Node Test</span>
             <div class="card-links">
               <a href="https://mathsolverbot.vercel.app" target="_blank" rel="noopener noreferrer">Live App ↗</a>
               <a href="https://github.com/koredeve/math-solver" target="_blank" rel="noopener noreferrer">Code ↗</a>
@@ -985,15 +1109,54 @@
           </div>
         </article>
 
-        <article class="project col-6">
+        <article class="project col-6" data-tags="live">
           <div>
-            <span class="label">Automation</span>
-            <h3>YouTube Automation Engine</h3>
-            <p>A local Python workflow for repetitive multi-channel video rendering, batch processing, and scheduled deployment using FFmpeg and the YouTube Data API v3. Internal developer tool.</p>
+            <div class="card-head">
+              <span class="label">EdTech &amp; Math</span>
+              <span class="rank-badge">#10</span>
+            </div>
+            <h3>Nigerian Math Olympiad &amp; JSS CBT</h3>
+            <p>Two deployed Nigerian mathematics platforms (~9.4k LOC combined): a React/TypeScript/KaTeX study portal featuring 25 step-by-step Senior Mathematics Olympiad proofs with custom SVG geometry diagrams, plus a JSS1–3 CBT examination system with automated grading and Google Sheets Apps Script sync.</p>
           </div>
           <div class="meta">
-            <span>Python 3.11 · FFmpeg · API</span>
-            <span class="muted-tag">Private tool / CLI</span>
+            <span>React · TypeScript · KaTeX · Apps Script</span>
+            <div class="card-links">
+              <a href="https://nigerian-olympiad-math.vercel.app" target="_blank" rel="noopener noreferrer">Olympiad ↗</a>
+              <a href="https://jss3-math-exam.vercel.app" target="_blank" rel="noopener noreferrer">JSS CBT ↗</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Row 5: #11 (col-6) + #12 (col-6) = 12 -->
+        <article class="project col-6" data-tags="private">
+          <div>
+            <div class="card-head">
+              <span class="label">Media Pipeline</span>
+              <span class="rank-badge">#11</span>
+            </div>
+            <h3>YouTube Automation Engine</h3>
+            <p>Local Python + Web Studio workflow (~3.2k LOC) for documentary video assembly, offline faster-whisper word-level captioning, yt-dlp cross-niche outlier teardown, FFmpeg 9:16/16:9 rendering, and YouTube Data API scheduling. Internal developer tool.</p>
+          </div>
+          <div class="meta">
+            <span>Python · FFmpeg · Whisper · API</span>
+            <span class="muted-tag">Private CLI &amp; studio</span>
+          </div>
+        </article>
+
+        <article class="project col-6" data-tags="live">
+          <div>
+            <div class="card-head">
+              <span class="label">Multi-Model Vision</span>
+              <span class="rank-badge">#12</span>
+            </div>
+            <h3>SignalAI Chart Engine</h3>
+            <p>Comparative financial chart-analysis interface in Next.js 14 routing uploaded charts across Claude, GPT-4o, and DeepSeek via OpenRouter for side-by-side level comparison with user-defined entries and stop-losses. Exploratory output, not financial advice.</p>
+          </div>
+          <div class="meta">
+            <span>Next.js 14 · OpenRouter</span>
+            <div class="card-links">
+              <a href="https://signalai-kappa.vercel.app" target="_blank" rel="noopener noreferrer">Live Demo ↗</a>
+            </div>
           </div>
         </article>
       </div>
@@ -1237,6 +1400,31 @@
   [h, w, c].forEach(input => input.addEventListener('input', calculate));
   calculate();
   document.querySelector('#year').textContent = new Date().getFullYear();
+
+  // Work Complexity Filter Controller
+  (function initWorkFilters() {
+    const grid = document.getElementById('workGrid');
+    const buttons = document.querySelectorAll('.filter-btn');
+    if (!grid || !buttons.length) return;
+    const cards = grid.querySelectorAll('.project');
+
+    buttons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const filter = btn.dataset.filter || 'all';
+        buttons.forEach(b => {
+          const isActive = b === btn;
+          b.classList.toggle('active', isActive);
+          b.setAttribute('aria-pressed', String(isActive));
+        });
+        grid.classList.toggle('is-filtered', filter !== 'all');
+        cards.forEach(card => {
+          const tags = (card.dataset.tags || '').split(/\s+/);
+          const show = filter === 'all' || tags.includes(filter);
+          card.classList.toggle('is-hidden', !show);
+        });
+      });
+    });
+  })();
 
   // Theme Toggle Controller
   (function initThemeToggle() {
