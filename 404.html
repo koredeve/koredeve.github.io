@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>404 — Page not found · KOREDEVE</title>
+  <meta name="robots" content="noindex">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#f3f1e7">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='40' fill='%23ff6a4f'/></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Fraunces:ital,opsz,wght@0,9..144,600;1,9..144,600&family=Manrope:wght@400;500&display=swap" rel="stylesheet">
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('koredeve-theme');
+        var dark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+        document.documentElement.setAttribute('data-theme', saved || (dark ? 'dark' : 'light'));
+      } catch (e) {}
+    })();
+  </script>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --ink: #19201d; --paper: #f3f1e7; --line: #c9c8bd; --muted: #5c645e;
+      --blue: #2b50e0; --coral: #ff6a4f; --lime: #d9ff4a;
+      --display: "Fraunces", Georgia, serif; --body: "Manrope", system-ui, sans-serif; --mono: "DM Mono", monospace;
+    }
+    [data-theme="dark"] {
+      color-scheme: dark;
+      --ink: #f0eee6; --paper: #0c0f0d; --line: #222a25; --muted: #98a29b; --blue: #8aa1ff;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; min-height: 100vh; display: flex; flex-direction: column;
+      background: var(--paper); color: var(--ink); font: 400 16px/1.55 var(--body);
+      -webkit-font-smoothing: antialiased;
+    }
+    .wrap { width: min(1160px, calc(100% - 48px)); margin-inline: auto; }
+    header { border-bottom: 1px solid var(--line); }
+    .bar { display: flex; align-items: center; min-height: 64px; }
+    .brand { font: 500 15px var(--mono); letter-spacing: -0.03em; text-decoration: none; color: inherit; display: inline-flex; align-items: center; gap: 8px; }
+    .brand i { width: 9px; height: 9px; border-radius: 50%; background: var(--coral); display: inline-block; }
+    main { flex: 1; display: flex; align-items: center; padding: 72px 0; }
+    .code { font: 500 12px var(--mono); letter-spacing: 0.1em; text-transform: uppercase; color: var(--blue); margin: 0 0 18px; }
+    h1 { font: 600 clamp(46px, 8vw, 104px)/0.92 var(--display); letter-spacing: -0.055em; margin: 0 0 22px; }
+    h1 em { font-style: italic; color: var(--blue); }
+    p.lead { max-width: 520px; font-size: 17px; margin: 0 0 30px; }
+    .actions { display: flex; flex-wrap: wrap; gap: 12px; }
+    .button {
+      border: 1px solid var(--ink); background: var(--ink); color: var(--paper);
+      padding: 13px 19px; font: 400 13px var(--mono); text-decoration: none; display: inline-flex; align-items: center; gap: 8px;
+    }
+    .button:hover { background: var(--blue); border-color: var(--blue); color: #fff; }
+    .button.alt { background: transparent; color: var(--ink); }
+    .button.alt:hover { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+    footer { border-top: 1px solid var(--line); padding: 24px 0; font: 400 12px var(--mono); color: var(--muted); }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap bar">
+      <a class="brand" href="/"><i aria-hidden="true"></i>KOREDEVE</a>
+    </div>
+  </header>
+  <main>
+    <div class="wrap">
+      <p class="code">Error 404</p>
+      <h1>This page isn't<br><em>workable.</em></h1>
+      <p class="lead">The link may be old, or the page moved. Nothing is broken on your side — head back to the portfolio and pick up from there.</p>
+      <div class="actions">
+        <a class="button" href="/">Back to the portfolio ↑</a>
+        <a class="button alt" href="/#work">See selected work</a>
+      </div>
+    </div>
+  </main>
+  <footer>
+    <div class="wrap">KOREDEVE / Osuolale Quyum / <span id="y">2026</span></div>
+  </footer>
+  <script>document.getElementById('y').textContent = new Date().getFullYear();</script>
+</body>
+</html>
