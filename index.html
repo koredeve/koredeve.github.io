@@ -54,7 +54,7 @@
     "image": "https://koredeve.github.io/assets/og-image.png",
     "jobTitle": "Software Builder",
     "email": "mailto:kelightsub@gmail.com",
-    "address": { "@type": "PostalAddress", "addressCountry": "NG", "addressRegion": "Oyo State" },
+    "address": { "@type": "PostalAddress", "addressCountry": "NG" },
     "alumniOf": { "@type": "CollegeOrUniversity", "name": "Ladoke Akintola University of Technology (LAUTECH)" },
     "sameAs": [
       "https://github.com/koredeve",
@@ -232,25 +232,25 @@
     .nav-assistant {
       display: inline-flex;
       align-items: center;
-      gap: 7px;
-      padding: 8px 11px !important;
-      background: var(--blue-soft);
-      border: 1px solid var(--blue-border);
-      color: var(--blue-ink) !important;
+      gap: 6px;
+      padding: 8px 0 !important;
+      background: transparent;
+      color: var(--muted) !important;
+      opacity: 0.82;
+      transition: color 0.15s ease, opacity 0.15s ease;
     }
     .nav-assistant:hover {
-      background: var(--blue);
-      border-color: var(--blue);
-      color: #fff !important;
+      background: transparent;
+      color: var(--blue-ink) !important;
+      opacity: 1;
     }
     .nav-assistant .dot {
-      width: 6px;
-      height: 6px;
+      width: 5px;
+      height: 5px;
       background: var(--green);
       border-radius: 50%;
       flex: none;
     }
-    .nav-assistant:hover .dot { background: var(--lime); }
     .nav-contact {
       padding: 9px 14px !important;
       background: var(--ink);
@@ -437,6 +437,52 @@
       margin-top: 16px;
       max-width: 620px;
       font-size: 16.5px;
+      line-height: 1.55;
+    }
+    .section-bar {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 18px 48px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+    .section-bar h2 {
+      margin-top: 12px;
+      font: 600 clamp(32px, 4vw, 52px)/0.98 var(--display);
+      letter-spacing: -0.045em;
+    }
+    .section-bar-note {
+      max-width: 430px;
+      padding-bottom: 4px;
+      font-size: 15.5px;
+      line-height: 1.55;
+    }
+    .section-solo { margin-bottom: clamp(32px, 4.4vw, 56px); }
+    .section-solo .kicker { display: block; margin-bottom: 18px; }
+    .section-solo h2 {
+      max-width: 1000px;
+      font: 600 clamp(38px, 5.4vw, 74px)/0.94 var(--display);
+      letter-spacing: -0.05em;
+    }
+    .section-solo h2 em { font-style: italic; color: var(--blue-ink); }
+    .section-split {
+      display: grid;
+      grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr);
+      gap: clamp(24px, 4vw, 64px);
+      align-items: end;
+      margin-bottom: clamp(32px, 4.4vw, 56px);
+    }
+    .section-split .kicker { display: block; margin-bottom: 14px; }
+    .section-split h2 {
+      max-width: 760px;
+      font: 600 clamp(34px, 4.4vw, 58px)/0.97 var(--display);
+      letter-spacing: -0.045em;
+    }
+    .section-split-note {
+      max-width: 440px;
+      padding-bottom: 6px;
+      font-size: 16px;
       line-height: 1.55;
     }
 
@@ -988,6 +1034,9 @@
       .frame { max-width: 720px; }
       .section-top { grid-template-columns: 1fr; gap: 10px; }
       .section-top .kicker { padding-top: 0; }
+      .section-split { grid-template-columns: 1fr; gap: 16px; align-items: start; }
+      .section-split-note { max-width: 620px; padding-bottom: 0; }
+      .section-bar-note { max-width: 560px; }
       .about-grid { grid-template-columns: 1fr; }
       .toolkit { max-width: 620px; }
       .contact-grid { grid-template-columns: 1fr; align-items: start; }
@@ -1024,6 +1073,12 @@
       .stackband ul { justify-content: flex-start; gap: 6px 18px; font-size: 11px; }
       .section-top h2 { font-size: clamp(32px, 8.6vw, 46px); }
       .section-top p { font-size: 15.5px; }
+      .section-bar { gap: 12px; margin-bottom: 10px; }
+      .section-bar h2,
+      .section-split h2 { font-size: clamp(32px, 8.6vw, 46px); }
+      .section-bar-note,
+      .section-split-note { font-size: 15px; }
+      .section-solo h2 { font-size: clamp(36px, 9.6vw, 52px); }
       .frame { box-shadow: 7px 7px 0 0 var(--lime); margin: 0 7px 7px 0; }
       .frame.diagram { box-shadow: 7px 7px 0 0 var(--coral); }
       .frame-cap { margin-top: 16px; font-size: 12px; }
@@ -1096,7 +1151,7 @@
         <dl class="facts" aria-label="Quick facts">
           <div class="fact">
             <dt>Based</dt>
-            <dd>Oyo State, Nigeria · WAT (UTC+1)</dd>
+            <dd>Nigeria · WAT (UTC+1)</dd>
           </div>
           <div class="fact">
             <dt>Focus</dt>
@@ -1136,7 +1191,7 @@
     <section id="work" aria-labelledby="work-title">
       <div class="wrap">
         <div class="section-top">
-          <p class="kicker">Selected work / 01</p>
+          <p class="kicker">Selected work</p>
           <div>
             <h2 id="work-title">Useful, not just impressive-looking.</h2>
             <p>Four builds I'd show first: three live products you can click through right now, plus the private engine behind my most complex system. The other eight are listed below.</p>
@@ -1288,12 +1343,12 @@
     <!-- More work -->
     <section id="more" aria-labelledby="more-title">
       <div class="wrap">
-        <div class="section-top">
-          <p class="kicker">More work / 02</p>
+        <div class="section-bar">
           <div>
+            <p class="kicker">More work</p>
             <h2 id="more-title">Eight more builds.</h2>
-            <p>Trading infrastructure, GenLayer prototypes, maths tools and media pipelines — private systems described honestly, public experiments you can open right now.</p>
           </div>
+          <p class="section-bar-note">Trading infrastructure, GenLayer prototypes, maths tools and media pipelines — private systems described honestly, public experiments you can open right now.</p>
         </div>
 
         <ol class="more">
@@ -1437,16 +1492,14 @@
     <!-- About -->
     <section id="about" aria-labelledby="about-title">
       <div class="wrap">
-        <div class="section-top">
-          <p class="kicker">About / 03</p>
-          <div>
-            <h2 id="about-title">Builder by practice, mathematician by training.</h2>
-          </div>
+        <div class="section-solo">
+          <p class="kicker">About</p>
+          <h2 id="about-title">Builder by practice, <em>mathematician</em> by training.</h2>
         </div>
 
         <div class="about-grid">
           <div class="bio">
-            <p>I'm <strong>Osuolale Quyum</strong> (koredeve), a software builder from Oyo State, Nigeria, with a B.Sc. in Pure &amp; Applied Mathematics from LAUTECH (2021–2025).</p>
+            <p>I'm <strong>Osuolale Quyum</strong> (koredeve), a software builder based in Nigeria, with a B.Sc. in Pure &amp; Applied Mathematics from LAUTECH (2021–2025).</p>
             <p>I like taking an idea from a vague sentence to working software: narrowing the first release, building it end to end, then testing it against real inputs until it behaves. My recent work spans real-time charting terminals, full-stack platforms, trading infrastructure and on-chain prototypes.</p>
 
             <ul class="timeline" aria-label="Experience and education">
@@ -1497,12 +1550,12 @@
     <!-- How I build -->
     <section id="approach" aria-labelledby="approach-title">
       <div class="wrap">
-        <div class="section-top">
-          <p class="kicker">How I build / 04</p>
+        <div class="section-split">
           <div>
+            <p class="kicker">How I build</p>
             <h2 id="approach-title">AI is part of the workshop, not the author of the outcome.</h2>
-            <p>I use AI-assisted tools to move faster through implementation and exploration. I still read the code, trace errors, test behaviour, and decide what actually ships.</p>
           </div>
+          <p class="section-split-note">I use AI-assisted tools to move faster through implementation and exploration. I still read the code, trace errors, test behaviour, and decide what actually ships.</p>
         </div>
 
         <div class="approach">
