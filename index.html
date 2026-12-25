@@ -670,13 +670,15 @@
     }
     .more-item {
       display: grid;
-      grid-template-columns: 168px minmax(0, 1fr) auto;
-      gap: 12px 28px;
+      grid-template-columns: 168px 216px minmax(0, 1fr) auto;
+      grid-template-areas: "meta thumb body links";
+      gap: 12px 24px;
       align-items: start;
-      padding: 24px 0;
+      padding: 26px 0;
       border-top: 1px solid var(--line);
     }
     .more-meta {
+      grid-area: meta;
       display: flex;
       flex-direction: column;
       align-items: flex-start;
@@ -702,7 +704,28 @@
     .tag.live { background: var(--lime); border-color: var(--lime); color: #0c0f0d; }
     .tag.code { color: var(--blue-ink); }
     .tag.private { color: var(--muted); }
-    .more-body { min-width: 0; }
+    .more-thumb {
+      grid-area: thumb;
+      display: block;
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      background: #0b0e11;
+      box-shadow: 5px 5px 0 0 var(--lime);
+      margin: 0 5px 5px 0;
+      align-self: start;
+    }
+    .more-thumb.is-private { box-shadow: 5px 5px 0 0 var(--coral); }
+    .more-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+      transition: transform 0.45s cubic-bezier(0.2, 0.7, 0.2, 1);
+    }
+    a.more-thumb:hover img, a.more-thumb:focus-visible img { transform: scale(1.04); }
+    .more-body { grid-area: body; min-width: 0; }
     .more-body h3 {
       font: 600 24px/1.12 var(--display);
       letter-spacing: -0.025em;
@@ -720,6 +743,7 @@
       color: var(--muted);
     }
     .more-links {
+      grid-area: links;
       display: flex;
       flex-direction: column;
       align-items: flex-end;
@@ -913,6 +937,18 @@
     .links a span { color: var(--muted); }
     .links a:hover { color: var(--blue-ink); border-bottom-color: var(--blue-ink); }
     .links a:hover span { color: var(--blue-ink); }
+    .links a.primary-link {
+      background: var(--ink);
+      color: var(--paper);
+      border-bottom-color: var(--ink);
+      padding: 15px 16px;
+      margin-bottom: 8px;
+      font-weight: 500;
+      transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    }
+    .links a.primary-link span { color: var(--lime); }
+    .links a.primary-link:hover { background: var(--blue); border-color: var(--blue); color: #fff; }
+    .links a.primary-link:hover span { color: #fff; }
 
     /* ---------- Footer ---------- */
     footer {
@@ -958,6 +994,19 @@
       .links { max-width: 520px; }
     }
 
+    @media (max-width: 980px) {
+      .more-item {
+        grid-template-columns: 190px minmax(0, 1fr) auto;
+        grid-template-areas:
+          "meta meta links"
+          "thumb body body";
+        gap: 12px 24px;
+      }
+      .more-meta { flex-direction: row; align-items: center; flex-wrap: wrap; gap: 8px 10px; padding-top: 0; }
+      .more-links { flex-direction: row; flex-wrap: wrap; align-items: center; gap: 8px 18px; }
+      .more-links .case-private { padding-top: 0; text-align: right; }
+    }
+
     @media (max-width: 760px) {
       .wrap { width: calc(100% - 36px); }
       .nav { gap: 14px; font-size: 12px; }
@@ -979,9 +1028,15 @@
       .frame.diagram { box-shadow: 7px 7px 0 0 var(--coral); }
       .frame-cap { margin-top: 16px; font-size: 12px; }
       .case-body h3 { font-size: clamp(30px, 8vw, 40px); }
-      .more-item { grid-template-columns: 1fr; gap: 10px; padding: 22px 0; }
+      .more-item {
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-areas: "meta" "thumb" "body" "links";
+        gap: 12px;
+        padding: 24px 0;
+      }
+      .more-thumb { max-width: 420px; margin-bottom: 0; }
       .more-meta { flex-direction: row; align-items: center; gap: 10px; flex-wrap: wrap; padding-top: 0; }
-      .more-links { flex-direction: row; flex-wrap: wrap; align-items: center; gap: 8px 18px; }
+      .more-links { flex-direction: row; flex-wrap: wrap; align-items: center; gap: 8px 18px; justify-content: flex-start; }
       .more-links .case-private { padding-top: 0; text-align: left; }
       .approach { grid-template-columns: 1fr; }
       .toolkit { max-width: none; padding: 20px 18px; }
@@ -1247,6 +1302,7 @@
               <span class="more-cat">GenLayer · Escrow</span>
               <span class="tags"><span class="tag live">Live</span><span class="tag code">Code</span></span>
             </div>
+            <a class="more-thumb" href="https://workproof-gamma.vercel.app" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true"><img src="assets/previews/workproof.webp" width="1280" height="800" alt="WorkProof homepage: Freelance work. Verified by consensus., with a sample verified ruling card" loading="lazy" decoding="async"></a>
             <div class="more-body">
               <h3>WorkProof Protocol</h3>
               <p>Milestone-escrow prototype where GenLayer validators rule on submitted deliverables and release payment. Python GenVM contracts plus a React 18 DApp (~5.6k lines).</p>
@@ -1263,6 +1319,7 @@
               <span class="more-cat">Quant infra</span>
               <span class="tags"><span class="tag private">Private</span></span>
             </div>
+            <div class="more-thumb is-private"><img src="assets/previews/kestrel.webp" width="1280" height="800" alt="Kestrel scanner diagram: five deterministic gates — Trend, Momentum, Volatility, Funding and Risk cap — with a signal-only verdict" loading="lazy" decoding="async"></div>
             <div class="more-body">
               <h3>Kestrel &amp; Trading Fleet</h3>
               <p>Deterministic 5-gate Bybit perp scanner and multi-bot VM fleet — 23k lines of Python across 28 test suites. Signal-only; it never places orders.</p>
@@ -1278,6 +1335,7 @@
               <span class="more-cat">AI verification</span>
               <span class="tags"><span class="tag live">Live</span><span class="tag code">Code</span></span>
             </div>
+            <a class="more-thumb" href="https://mathsolverbot.vercel.app" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true"><img src="assets/previews/math.webp" width="1280" height="800" alt="MathSolverBot homepage: Step-by-Step Logic & Mathematical Verification, with the ALVE Engine workspace" loading="lazy" decoding="async"></a>
             <div class="more-body">
               <h3>MathSolverBot — ALVE Engine</h3>
               <p>Four-phase maths verifier — formalize, derive, verify, conclude — with multi-model failover, KaTeX rendering and a 15-problem public benchmark.</p>
@@ -1294,6 +1352,7 @@
               <span class="more-cat">GenLayer · Grants</span>
               <span class="tags"><span class="tag live">Live</span><span class="tag code">Code</span></span>
             </div>
+            <a class="more-thumb" href="https://impact-vault-tau.vercel.app" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true"><img src="assets/previews/impact.webp" width="1280" height="800" alt="ImpactVault dashboard: grant vault metrics and active milestone-gated grant vaults" loading="lazy" decoding="async"></a>
             <div class="more-body">
               <h3>ImpactVault Protocol</h3>
               <p>Milestone-gated DAO grant vault with tranche releases and pro-rata contributor refunds. A testnet prototype — not a financial service.</p>
@@ -1310,6 +1369,7 @@
               <span class="more-cat">Multi-agent terminal</span>
               <span class="tags"><span class="tag live">Live</span></span>
             </div>
+            <a class="more-thumb" href="https://signalai-kappa.vercel.app" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true"><img src="assets/previews/signalai.webp" width="1280" height="800" alt="SignalAI terminal: BTC/USDT candlestick chart with indicator panels and a multi-agent analysis prompt" loading="lazy" decoding="async"></a>
             <div class="more-body">
               <h3>SignalAI Chart Terminal</h3>
               <p>Canvas charting terminal on live Binance, Bybit and Yahoo feeds, with a multi-LLM analysis cascade behind hard risk/reward gates. An experiment, not financial advice.</p>
@@ -1325,6 +1385,7 @@
               <span class="more-cat">EdTech · Mathematics</span>
               <span class="tags"><span class="tag live">Live</span></span>
             </div>
+            <a class="more-thumb" href="https://nigerian-olympiad-math.vercel.app" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true"><img src="assets/previews/olympiad.webp" width="1280" height="800" alt="Nigerian Olympiad and JSS CBT: two exam-prep platforms shown side by side" loading="lazy" decoding="async"></a>
             <div class="more-body">
               <h3>Nigerian Olympiad &amp; JSS CBT</h3>
               <p>Two exam-prep platforms: 25 step-by-step Senior Maths Olympiad proofs with custom SVG diagrams, and a JSS1–3 CBT system with auto-grading and Sheets sync.</p>
@@ -1341,6 +1402,7 @@
               <span class="more-cat">Trading desk</span>
               <span class="tags"><span class="tag private">Private</span></span>
             </div>
+            <div class="more-thumb is-private"><img src="assets/previews/crtology.webp" width="1280" height="800" alt="CRTology diagram: a 4H chart desk with CRT scanning, market profile, Turtle Soup, trade journal and a 24/7 Telegram bot" loading="lazy" decoding="async"></div>
             <div class="more-body">
               <h3>CRTology Desk &amp; 24/7 Bot</h3>
               <p>Express + React 19 chart desk paired with a Dockerized Telegram bot running 4H CRT, market-profile and Turtle Soup models, backtests and an atomic trade journal.</p>
@@ -1356,6 +1418,7 @@
               <span class="more-cat">Media pipeline</span>
               <span class="tags"><span class="tag private">Private</span></span>
             </div>
+            <div class="more-thumb is-private"><img src="assets/previews/youtube.webp" width="1280" height="800" alt="YouTube automation pipeline: Brief, Narrate with Whisper, FFmpeg assembly, word-level captions and scheduled upload" loading="lazy" decoding="async"></div>
             <div class="more-body">
               <h3>YouTube Automation Engine</h3>
               <p>Local Python and FFmpeg studio for documentary assembly, word-level captions, outlier teardown and scheduled uploads through the YouTube Data API.</p>
@@ -1489,8 +1552,8 @@
             <a href="mailto:kelightsub@gmail.com">kelightsub@gmail.com <span>↗</span></a>
             <a href="https://github.com/koredeve" target="_blank" rel="noopener noreferrer">GitHub <span>↗</span></a>
             <a href="https://linkedin.com/in/osuolale-quyum-068209133" target="_blank" rel="noopener noreferrer">LinkedIn <span>↗</span></a>
+            <a class="primary-link" href="cv.html">Read CV online <span>↗</span></a>
             <a href="Osuolale_Quyum_CV.pdf" download="Osuolale_Quyum_CV.pdf">Download CV (PDF) <span>↓</span></a>
-            <a href="cv.html">Read CV online <span>↗</span></a>
           </div>
         </div>
       </div>
